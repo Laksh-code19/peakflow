@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeakFlow • Premium Productivity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 234 179 8;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            transform: translateX(8px);
+        }
+        
+        .nav-link.active {
+            background-color: rgb(234 179 8);
+            color: black;
+            border-radius: 9999px;
+        }
+
+        .card {
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .timer-display {
+            font-size: 6rem;
+            font-weight: 600;
+            letter-spacing: -0.05em;
+        }
+
+        .progress-ring {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+        }
+
+        .toast {
+            animation: toastIn 0.3s ease forwards;
+        }
+
+        @keyframes toastIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .habit-streak {
+            animation: flame 2s infinite alternate;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 overflow-hidden">
+    <div class="flex h-screen">
+        <!-- SIDEBAR -->
+        <div class="w-72 bg-zinc-900 border-r border-zinc-800 flex flex-col">
+            <!-- Logo -->
+            <div class="px-8 py-10 border-b border-zinc-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-yellow-400 rounded-2xl flex items-center justify-center text-zinc-950 text-3xl">🌊</div>
+                    <div>
+                        <span class="logo-font text-4xl font-semibold tracking-tighter">PeakFlow</span>
+                    </div>
+                </div>
+                <p class="text-zinc-500 text-sm mt-1 pl-1">your daily edge</p>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+                <a onclick="showSection('dashboard')" class="nav-link active flex items-center gap-3 px-6 py-4 text-lg font-medium cursor-pointer" id="nav-dashboard">
+                    <i class="fa-solid fa-house w-5"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a onclick="showSection('tasks')" class="nav-link flex items-center gap-3 px-6 py-4 text-lg font-medium cursor-pointer" id="nav-tasks">
+                    <i class="fa-solid fa-list-check w-5"></i>
+                    <span>Tasks</span>
+                </a>
+                <a onclick="showSection('timer')" class="nav-link flex items-center gap-3 px-6 py-4 text-lg font-medium cursor-pointer" id="nav-timer">
+                    <i class="fa-solid fa-clock w-5"></i>
+                    <span>Focus Timer</span>
+                </a>
+                <a onclick="showSection('study')" class="nav-link flex items-center gap-3 px-6 py-4 text-lg font-medium cursor-pointer" id="nav-study">
+                    <i class="fa-solid fa-book w-5"></i>
+                    <span>Study Tracker</span>
+                </a>
+                <a onclick="showSection('health')" class="nav-link flex items-center gap-3 px-6 py-4 text-lg font-medium cursor-pointer" id="nav-health">
+                    <i class="fa-solid fa-heart-pulse w-5"></i>
+                    <span>Health</span>
+                </a>
+                <a onclick="showSection('habits')" class="nav-link flex items-center gap-3 px-6 py-4 text-lg font-medium cursor-pointer" id="nav-habits">
+                    <i class="fa-solid fa-fire w-5"></i>
+                    <span>Habits</span>
+                </a>
+                <a onclick="showSection('mood')" class="nav-link flex items-center gap-3 px-6 py-4 text-lg font-medium cursor-pointer" id="nav-mood">
+                    <i class="fa-solid fa-face-smile w-5"></i>
+                    <span>Mood</span>
+                </a>
+                <a onclick="showSection('notes')" class="nav-link flex items-center gap-3 px-6 py-4 text-lg font-medium cursor-pointer" id="nav-notes">
+                    <i class="fa-solid fa-note-sticky w-5"></i>
+                    <span>Notes</span>
+                </a>
+                <a onclick="showSection('music')" class="nav-link flex items-center gap-3 px-6 py-4 text-lg font-medium cursor-pointer" id="nav-music">
+                    <i class="fa-solid fa-music w-5"></i>
+                    <span>Focus Music</span>
+                </a>
+            </nav>
+
+            <!-- Footer -->
+            <div class="p-6 border-t border-zinc-800">
+                <div onclick="toggleTheme()" class="flex items-center gap-3 px-6 py-3 hover:bg-zinc-800 rounded-3xl cursor-pointer">
+                    <i class="fa-solid fa-moon w-5" id="theme-icon"></i>
+                    <span class="text-sm font-medium">Dark / Light</span>
+                </div>
+                <div onclick="resetAllData()" class="flex items-center gap-3 px-6 py-3 text-red-400 hover:bg-zinc-800 rounded-3xl cursor-pointer mt-2">
+                    <i class="fa-solid fa-trash w-5"></i>
+                    <span class="text-sm font-medium">Reset Data</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Bar -->
+            <header class="h-16 border-b border-zinc-800 bg-zinc-900 px-8 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <h1 id="page-title" class="text-2xl font-semibold tracking-tight">Dashboard</h1>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <!-- Smart Suggestions -->
+                    <button onclick="showSuggestions()" 
+                            class="flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 transition-colors text-zinc-950 px-6 py-2 rounded-3xl font-semibold text-sm">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>AI Insights</span>
+                    </button>
+
+                    <!-- Profile -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-yellow-400 to-amber-600 rounded-2xl flex items-center justify-center text-xs font-bold">LK</div>
+                        <div>
+                            <div class="text-sm font-medium">Laksh</div>
+                            <div class="text-[10px] text-zinc-500 -mt-0.5">Bengaluru</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="flex-1 overflow-y-auto p-8 bg-zinc-950" id="content-area">
+
+                <!-- DASHBOARD -->
+                <div id="dashboard" class="section active">
+                    <div class="grid grid-cols-4 gap-6">
+                        <!-- Quick Stats -->
+                        <div class="col-span-4 grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div class="card glass rounded-3xl p-6">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <div class="text-zinc-400 text-sm">Tasks Done</div>
+                                        <div id="dash-tasks" class="text-5xl font-semibold mt-2">7/12</div>
+                                    </div>
+                                    <i class="fa-solid fa-list-check text-4xl text-yellow-400"></i>
+                                </div>
+                            </div>
+                            <div class="card glass rounded-3xl p-6">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <div class="text-zinc-400 text-sm">Focus Today</div>
+                                        <div id="dash-focus" class="text-5xl font-semibold mt-2">3h 45m</div>
+                                    </div>
+                                    <i class="fa-solid fa-clock text-4xl text-yellow-400"></i>
+                                </div>
+                            </div>
+                            <div class="card glass rounded-3xl p-6">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <div class="text-zinc-400 text-sm">Study Time</div>
+                                        <div id="dash-study" class="text-5xl font-semibold mt-2">2h 10m</div>
+                                    </div>
+                                    <i class="fa-solid fa-book text-4xl text-yellow-400"></i>
+                                </div>
+                            </div>
+                            <div class="card glass rounded-3xl p-6">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <div class="text-zinc-400 text-sm">Streak</div>
+                                        <div id="dash-streak" class="text-5xl font-semibold mt-2 flex items-center gap-2">12 <span class="text-2xl habit-streak">🔥</span></div>
+                                    </div>
+                                    <i class="fa-solid fa-fire text-4xl text-yellow-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today's Overview -->
+                        <div class="col-span-4 lg:col-span-3">
+                            <div class="glass rounded-3xl p-8">
+                                <h2 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                                    <span>Today at a glance</span>
+                                </h2>
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                                    <!-- Water -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-3">
+                                            <span class="text-zinc-400">Water</span>
+                                            <span id="dash-water-text">6/8 glasses</span>
+                                        </div>
+                                        <div class="h-3 bg-zinc-800 rounded-full overflow-hidden">
+                                            <div id="dash-water-bar" class="h-3 bg-sky-400 rounded-full w-3/4"></div>
+                                        </div>
+                                    </div>
+                                    <!-- Sleep -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-3">
+                                            <span class="text-zinc-400">Sleep</span>
+                                            <span id="dash-sleep-text">7.5 hrs</span>
+                                        </div>
+                                        <div class="h-3 bg-zinc-800 rounded-full overflow-hidden">
+                                            <div id="dash-sleep-bar" class="h-3 bg-purple-400 rounded-full w-4/5"></div>
+                                        </div>
+                                    </div>
+                                    <!-- Calories -->
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-3">
+                                            <span class="text-zinc-400">Calories</span>
+                                            <span id="dash-cal-text">1840 / 2200</span>
+                                        </div>
+                                        <div class="h-3 bg-zinc-800 rounded-full overflow-hidden">
+                                            <div id="dash-cal-bar" class="h-3 bg-emerald-400 rounded-full w-5/6"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mood + Quick Add -->
+                        <div class="col-span-4 lg:col-span-1">
+                            <div class="glass rounded-3xl p-8 h-full flex flex-col">
+                                <div class="text-sm text-zinc-400 mb-4">How are you feeling?</div>
+                                <div class="grid grid-cols-5 gap-3 text-4xl" id="quick-mood">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggestions -->
+                        <div class="col-span-4 bg-zinc-900 border border-yellow-400/30 rounded-3xl p-6">
+                            <div class="flex items-center gap-3 text-yellow-400 text-sm font-medium mb-4">
+                                <i class="fa-solid fa-sparkles"></i>
+                                <span>Smart Suggestions</span>
+                            </div>
+                            <div id="dash-suggestions" class="text-zinc-300 text-sm space-y-2">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TASKS SECTION -->
+                <div id="tasks" class="section">
+                    <div class="max-w-3xl mx-auto">
+                        <div class="flex gap-4 mb-8">
+                            <input id="task-input" type="text" 
+                                   class="flex-1 bg-zinc-900 border border-zinc-700 focus:border-yellow-400 rounded-3xl px-7 py-4 outline-none text-lg"
+                                   placeholder="What needs to be done?">
+                            <select id="task-priority" class="bg-zinc-900 border border-zinc-700 rounded-3xl px-6 py-4">
+                                <option value="high">🔥 High</option>
+                                <option value="medium" selected>⭐ Medium</option>
+                                <option value="low">📌 Low</option>
+                            </select>
+                            <button onclick="addTask()" 
+                                    class="bg-yellow-400 hover:bg-yellow-300 text-zinc-950 px-10 rounded-3xl font-semibold">Add</button>
+                        </div>
+
+                        <div id="task-list" class="space-y-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOCUS TIMER (POMODORO) -->
+                <div id="timer" class="section">
+                    <div class="max-w-md mx-auto text-center">
+                        <div class="glass rounded-3xl p-12">
+                            <div class="flex justify-center gap-6 mb-10">
+                                <button onclick="setMode('focus')" id="mode-focus"
+                                        class="px-8 py-3 rounded-3xl font-medium transition-all active-mode">Focus 25</button>
+                                <button onclick="setMode('break')" id="mode-break"
+                                        class="px-8 py-3 rounded-3xl font-medium transition-all">Break 5</button>
+                            </div>
+
+                            <div class="relative w-64 h-64 mx-auto">
+                                <svg class="w-64 h-64 -rotate-90" viewBox="0 0 300 300">
+                                    <circle class="text-zinc-800" stroke-width="18" fill="transparent" r="130" cx="150" cy="150"/>
+                                    <circle id="progress-ring" class="text-yellow-400 transition-all" stroke-width="18" 
+                                            stroke-dasharray="817" stroke-dashoffset="0" 
+                                            fill="transparent" r="130" cx="150" cy="150"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <div id="timer-display" class="timer-display text-yellow-400">25:00</div>
+                                    <div id="timer-status" class="text-zinc-400 text-lg mt-2">Focus Session • #1</div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-center gap-4 mt-12">
+                                <button onclick="toggleTimer()" 
+                                        id="timer-btn"
+                                        class="w-16 h-16 bg-yellow-400 hover:bg-yellow-300 rounded-2xl flex items-center justify-center text-3xl text-zinc-950">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                                <button onclick="resetTimer()" 
+                                        class="w-16 h-16 border border-zinc-700 hover:border-zinc-400 rounded-2xl flex items-center justify-center text-2xl">
+                                    <i class="fa-solid fa-rotate"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 text-sm text-zinc-400">
+                            Sessions completed: <span id="session-count" class="text-yellow-400 font-semibold">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STUDY TRACKER -->
+                <div id="study" class="section">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="glass rounded-3xl p-10">
+                            <div class="flex items-center justify-between mb-8">
+                                <div>
+                                    <div class="text-3xl font-semibold" id="study-today">2h 18m</div>
+                                    <div class="text-zinc-400">today</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-3xl font-semibold" id="study-week">14h 42m</div>
+                                    <div class="text-zinc-400">this week</div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <select id="study-subject" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-3xl px-6 py-5">
+                                    <option>Coding</option>
+                                    <option>Math</option>
+                                    <option>Science</option>
+                                    <option>English</option>
+                                    <option>History</option>
+                                    <option>Other</option>
+                                </select>
+                                <button onclick="toggleStudySession()" id="study-start-btn"
+                                        class="bg-emerald-400 hover:bg-emerald-300 px-12 rounded-3xl font-semibold">START SESSION</button>
+                            </div>
+
+                            <div id="live-study-time" class="mt-8 text-center text-6xl font-mono text-emerald-400 hidden">00:00</div>
+                        </div>
+
+                        <div class="mt-8">
+                            <h3 class="text-zinc-400 mb-4 text-sm">Recent sessions</h3>
+                            <div id="study-history" class="space-y-2">
+                                <!-- JS filled -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HEALTH -->
+                <div id="health" class="section">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                        <!-- Sleep -->
+                        <div class="glass rounded-3xl p-8">
+                            <h3 class="flex items-center gap-3 text-lg mb-6"><i class="fa-solid fa-bed"></i> Sleep Tracker</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-zinc-400 mb-1">Bedtime</label>
+                                    <input type="time" id="sleep-bed" value="22:30" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-zinc-400 mb-1">Wake up</label>
+                                    <input type="time" id="sleep-wake" value="06:45" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4">
+                                </div>
+                            </div>
+                            <button onclick="logSleep()" 
+                                    class="mt-6 w-full bg-purple-400 text-zinc-950 py-4 rounded-3xl font-semibold">Save Sleep</button>
+                            <div id="sleep-result" class="mt-6 text-center text-5xl font-semibold"></div>
+                        </div>
+
+                        <!-- Water -->
+                        <div class="glass rounded-3xl p-8">
+                            <h3 class="flex items-center gap-3 text-lg mb-6"><i class="fa-solid fa-glass-water"></i> Water</h3>
+                            <div class="flex justify-center gap-8 my-8">
+                                <button onclick="addWater(-1)" class="text-4xl w-12 h-12 rounded-2xl hover:bg-zinc-800">-</button>
+                                <div class="text-center">
+                                    <div id="water-count" class="text-8xl font-semibold text-sky-400">6</div>
+                                    <div class="text-zinc-400 text-sm">of 8 glasses</div>
+                                </div>
+                                <button onclick="addWater(1)" class="text-4xl w-12 h-12 rounded-2xl hover:bg-zinc-800">+</button>
+                            </div>
+                            <div class="h-2.5 bg-zinc-800 rounded-full">
+                                <div id="water-progress" class="h-2.5 bg-sky-400 rounded-full w-3/4"></div>
+                            </div>
+                        </div>
+
+                        <!-- Calories -->
+                        <div class="glass rounded-3xl p-8">
+                            <h3 class="flex items-center gap-3 text-lg mb-6"><i class="fa-solid fa-apple-whole"></i> Calories</h3>
+                            <div class="flex gap-3">
+                                <input id="cal-food" placeholder="Food name" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-3xl px-6 py-4">
+                                <input id="cal-amount" type="number" value="1" class="w-20 bg-zinc-900 border border-zinc-700 rounded-3xl px-6 py-4 text-center">
+                            </div>
+                            <button onclick="addCalorie()" class="mt-4 w-full py-4 bg-emerald-400 text-zinc-950 rounded-3xl font-semibold">Log Food</button>
+                            
+                            <div class="mt-8">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span>Today</span>
+                                    <span id="cal-total">1840</span>
+                                </div>
+                                <div class="h-2 bg-zinc-800 rounded-full">
+                                    <div id="cal-progress" class="h-2 bg-emerald-400 rounded-full" style="width: 83%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HABITS -->
+                <div id="habits" class="section">
+                    <div class="max-w-xl mx-auto">
+                        <div class="flex gap-4 mb-8">
+                            <input id="habit-input" placeholder="New habit (e.g. Read 20 pages)" 
+                                   class="flex-1 bg-zinc-900 border border-zinc-700 rounded-3xl px-7 py-5">
+                            <button onclick="addHabit()" class="bg-yellow-400 text-zinc-950 px-10 rounded-3xl">Add</button>
+                        </div>
+                        <div id="habit-list" class="space-y-4">
+                            <!-- JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MOOD -->
+                <div id="mood" class="section">
+                    <div class="max-w-md mx-auto text-center">
+                        <div class="text-6xl mb-8" id="current-mood">😊</div>
+                        <div class="grid grid-cols-5 gap-6 text-6xl">
+                            <button onclick="setMood('😢')" class="hover:scale-125 transition">😢</button>
+                            <button onclick="setMood('😐')" class="hover:scale-125 transition">😐</button>
+                            <button onclick="setMood('🙂')" class="hover:scale-125 transition">🙂</button>
+                            <button onclick="setMood('😊')" class="hover:scale-125 transition">😊</button>
+                            <button onclick="setMood('🥳')" class="hover:scale-125 transition">🥳</button>
+                        </div>
+                        <div id="mood-history" class="mt-12 grid grid-cols-7 gap-2 text-3xl">
+                            <!-- JS filled -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NOTES -->
+                <div id="notes" class="section">
+                    <div class="max-w-3xl mx-auto">
+                        <div class="flex gap-4 mb-8">
+                            <input id="note-title" placeholder="Note title" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-3xl px-7 py-5">
+                            <button onclick="addNote()" class="bg-yellow-400 text-zinc-950 px-10 rounded-3xl">Save Note</button>
+                        </div>
+                        <textarea id="note-content" rows="6" 
+                                  class="w-full bg-zinc-900 border border-zinc-700 rounded-3xl p-8 outline-none resize-none"
+                                  placeholder="Write anything..."></textarea>
+                        
+                        <div id="notes-list" class="mt-10 space-y-6">
+                            <!-- JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MUSIC -->
+                <div id="music" class="section">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="glass rounded-3xl p-8">
+                            <div class="flex gap-2 mb-8 overflow-x-auto pb-4">
+                                <button onclick="filterMusic('all')" class="music-tab active px-8 py-2 rounded-3xl text-sm">All</button>
+                                <button onclick="filterMusic('lofi')" class="music-tab px-8 py-2 rounded-3xl text-sm">Lo-fi</button>
+                                <button onclick="filterMusic('rain')" class="music-tab px-8 py-2 rounded-3xl text-sm">Rain</button>
+                                <button onclick="filterMusic('nature')" class="music-tab px-8 py-2 rounded-3xl text-sm">Nature</button>
+                            </div>
+
+                            <div id="music-list" class="space-y-2">
+                                <!-- JS populated -->
+                            </div>
+
+                            <!-- Player -->
+                            <div class="mt-12 pt-8 border-t border-zinc-700">
+                                <div class="flex items-center gap-6">
+                                    <button onclick="toggleMusicPlay()" id="music-play-btn"
+                                            class="w-14 h-14 bg-yellow-400 rounded-2xl flex items-center justify-center text-3xl text-zinc-950">
+                                        ▶
+                                    </button>
+                                    <div class="flex-1">
+                                        <div id="now-playing" class="font-medium">Chill Lo-fi Beats</div>
+                                        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.7"
+                                               class="w-full accent-yellow-400">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-8 right-8 bg-zinc-800 border border-yellow-400 text-yellow-400 px-6 py-4 rounded-3xl shadow-2xl flex items-center gap-3 toast">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        // Tailwind script init
+        function initTailwind() {
+            // Already initialized via CDN
+        }
+
+        // ==================== DATA STORAGE ====================
+        let appData = {
+            tasks: [],
+            studySessions: [],
+            water: 6,
+            sleepHours: 7.5,
+            calories: 1840,
+            habits: [],
+            moods: {},
+            notes: [],
+            focusSessions: 0,
+            totalStudyMinutes: 0
+        };
+
+        let pomodoro = {
+            timeLeft: 25 * 60,
+            isRunning: false,
+            isFocus: true,
+            interval: null,
+            sessions: 0
+        };
+
+        let studySession = {
+            isRunning: false,
+            startTime: null,
+            interval: null
+        };
+
+        let audioPlayer = null;
+        let currentTrackIndex = 0;
+        let currentFilter = 'all';
+
+        const tracks = [
+            { id: 1, name: "Chill Lo-fi", category: "lofi", url: "https://assets.mixkit.co/music/preview/254/254.mp3" },
+            { id: 2, name: "Rainy Night", category: "rain", url: "https://assets.mixkit.co/music/preview/123/123.mp3" },
+            { id: 3, name: "Forest Ambience", category: "nature", url: "https://assets.mixkit.co/music/preview/296/296.mp3" },
+            { id: 4, name: "Deep Focus", category: "lofi", url: "https://assets.mixkit.co/music/preview/342/342.mp3" }
+        ];
+
+        const foodDB = {
+            "Apple": 52,
+            "Banana": 89,
+            "Oats": 150,
+            "Egg": 70,
+            "Chicken": 120,
+            "Rice": 130,
+            "Avocado": 160
+        };
+
+        // ==================== LOCALSTORAGE ====================
+        function loadData() {
+            const saved = localStorage.getItem('peakflow_data');
+            if (saved) {
+                appData = JSON.parse(saved);
+            }
+            renderAll();
+        }
+
+        function saveData() {
+            localStorage.setItem('peakflow_data', JSON.stringify(appData));
+            renderAll();
+        }
+
+        function resetAllData() {
+            if (confirm("Clear ALL data? This cannot be undone.")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // ==================== NAVIGATION ====================
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.getElementById(`nav-${sectionId}`).classList.add('active');
+            
+            document.getElementById('page-title').textContent = {
+                'dashboard': 'Dashboard',
+                'tasks': 'Tasks',
+                'timer': 'Focus Timer',
+                'study': 'Study Tracker',
+                'health': 'Health Hub',
+                'habits': 'Habits',
+                'mood': 'Mood Journal',
+                'notes': 'Notes',
+                'music': 'Focus Music'
+            }[sectionId];
+        }
+
+        // ==================== DASHBOARD RENDER ====================
+        function renderDashboard() {
+            // Tasks
+            document.getElementById('dash-tasks').textContent = `${appData.tasks.filter(t => t.done).length}/${appData.tasks.length || 12}`;
+            
+            // Focus (placeholder + real)
+            document.getElementById('dash-focus').textContent = `${Math.floor(appData.totalStudyMinutes/60)}h ${appData.totalStudyMinutes%60}m`;
+            
+            // Study
+            let todayStudy = 0;
+            const today = new Date().toISOString().split('T')[0];
+            appData.studySessions.forEach(s => {
+                if (s.date === today) todayStudy += s.minutes;
+            });
+            document.getElementById('dash-study').textContent = `${Math.floor(todayStudy/60)}h ${todayStudy%60}m`;
+            
+            // Streak
+            document.getElementById('dash-streak').innerHTML = `12 <span class="text-3xl">🔥</span>`;
+            
+            // Water
+            const waterPct = Math.min((appData.water / 8) * 100, 100);
+            document.getElementById('dash-water-bar').style.width = `${waterPct}%`;
+            document.getElementById('dash-water-text').textContent = `${appData.water}/8 glasses`;
+            
+            // Sleep
+            document.getElementById('dash-sleep-text').textContent = `${appData.sleepHours} hrs`;
+            document.getElementById('dash-sleep-bar').style.width = `${Math.min(appData.sleepHours / 9 * 100, 100)}%`;
+            
+            // Calories
+            const calPct = Math.min((appData.calories / 2200) * 100, 100);
+            document.getElementById('dash-cal-bar').style.width = `${calPct}%`;
+            document.getElementById('dash-cal-text').textContent = `${appData.calories} / 2200`;
+            
+            // Quick mood
+            const moodContainer = document.getElementById('quick-mood');
+            moodContainer.innerHTML = `
+                <button onclick="quickSetMood('😢')" class="hover:scale-110 transition">😢</button>
+                <button onclick="quickSetMood('😐')" class="hover:scale-110 transition">😐</button>
+                <button onclick="quickSetMood('🙂')" class="hover:scale-110 transition">🙂</button>
+                <button onclick="quickSetMood('😊')" class="hover:scale-110 transition">😊</button>
+                <button onclick="quickSetMood('🥳')" class="hover:scale-110 transition">🥳</button>
+            `;
+            
+            renderSuggestions();
+        }
+
+        // ==================== TASKS ====================
+        function renderTasks() {
+            const container = document.getElementById('task-list');
+            container.innerHTML = '';
+            
+            appData.tasks.forEach((task, index) => {
+                const div = document.createElement('div');
+                div.className = `flex items-center gap-4 bg-zinc-900 border border-zinc-700 rounded-3xl px-6 py-5 card ${task.done ? 'opacity-60 line-through' : ''}`;
+                div.innerHTML = `
+                    <input type="checkbox" ${task.done ? 'checked' : ''} 
+                           onclick="toggleTaskDone(${index})" class="w-6 h-6 accent-yellow-400">
+                    <div class="flex-1">
+                        <div class="font-medium">${task.title}</div>
+                        <div class="text-xs text-zinc-400">${task.priority.toUpperCase()} • Due soon</div>
+                    </div>
+                    <button onclick="deleteTask(${index})" class="text-red-400 hover:text-red-300">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addTask() {
+            const input = document.getElementById('task-input');
+            const prio = document.getElementById('task-priority').value;
+            
+            if (!input.value.trim()) return;
+            
+            appData.tasks.push({
+                title: input.value,
+                priority: prio,
+                done: false,
+                date: new Date().toISOString()
+            });
+            
+            input.value = '';
+            saveData();
+            showToast('Task added 🎯');
+        }
+
+        function toggleTaskDone(index) {
+            appData.tasks[index].done = !appData.tasks[index].done;
+            saveData();
+        }
+
+        function deleteTask(index) {
+            appData.tasks.splice(index, 1);
+            saveData();
+        }
+
+        // ==================== POMODORO TIMER ====================
+        function updateTimerDisplay() {
+            const min = Math.floor(pomodoro.timeLeft / 60);
+            const sec = pomodoro.timeLeft % 60;
+            document.getElementById('timer-display').textContent = 
+                `${min}:${sec < 10 ? '0' : ''}${sec}`;
+            
+            // Progress ring
+            const total = pomodoro.isFocus ? 25*60 : 5*60;
+            const offset = 817 - (817 * pomodoro.timeLeft / total);
+            document.getElementById('progress-ring').setAttribute('stroke-dashoffset', offset);
+        }
+
+        function toggleTimer() {
+            if (pomodoro.isRunning) {
+                clearInterval(pomodoro.interval);
+                pomodoro.isRunning = false;
+                document.getElementById('timer-btn').innerHTML = `<i class="fa-solid fa-play"></i>`;
+            } else {
+                pomodoro.isRunning = true;
+                pomodoro.interval = setInterval(() => {
+                    pomodoro.timeLeft--;
+                    updateTimerDisplay();
+                    
+                    if (pomodoro.timeLeft <= 0) {
+                        clearInterval(pomodoro.interval);
+                        pomodoro.isRunning = false;
+                        pomodoro.sessions++;
+                        document.getElementById('session-count').textContent = pomodoro.sessions;
+                        
+                        // Switch mode
+                        if (pomodoro.isFocus) {
+                            pomodoro.timeLeft = 5 * 60;
+                            pomodoro.isFocus = false;
+                            document.getElementById('mode-break').classList.add('active-mode');
+                            document.getElementById('mode-focus').classList.remove('active-mode');
+                        } else {
+                            pomodoro.timeLeft = 25 * 60;
+                            pomodoro.isFocus = true;
+                            document.getElementById('mode-focus').classList.add('active-mode');
+                            document.getElementById('mode-break').classList.remove('active-mode');
+                        }
+                        updateTimerDisplay();
+                        showToast('Session complete! 🎉');
+                    }
+                }, 1000);
+                
+                document.getElementById('timer-btn').innerHTML = `<i class="fa-solid fa-pause"></i>`;
+            }
+        }
+
+        function setMode(mode) {
+            clearInterval(pomodoro.interval);
+            pomodoro.isRunning = false;
+            
+            if (mode === 'focus') {
+                pomodoro.timeLeft = 25 * 60;
+                pomodoro.isFocus = true;
+            } else {
+                pomodoro.timeLeft = 5 * 60;
+                pomodoro.isFocus = false;
+            }
+            
+            document.getElementById('mode-focus').classList.toggle('active-mode', pomodoro.isFocus);
+            document.getElementById('mode-break').classList.toggle('active-mode', !pomodoro.isFocus);
+            
+            updateTimerDisplay();
+            document.getElementById('timer-btn').innerHTML = `<i class="fa-solid fa-play"></i>`;
+        }
+
+        function resetTimer() {
+            clearInterval(pomodoro.interval);
+            pomodoro.isRunning = false;
+            pomodoro.timeLeft = pomodoro.isFocus ? 25*60 : 5*60;
+            updateTimerDisplay();
+            document.getElementById('timer-btn').innerHTML = `<i class="fa-solid fa-play"></i>`;
+        }
+
+        // ==================== STUDY TRACKER ====================
+        function toggleStudySession() {
+            if (studySession.isRunning) {
+                // Stop
+                clearInterval(studySession.interval);
+                const elapsed = Math.floor((Date.now() - studySession.startTime) / 60000);
+                
+                const today = new Date().toISOString().split('T')[0];
+                appData.studySessions.push({
+                    date: today,
+                    minutes: elapsed,
+                    subject: document.getElementById('study-subject').value
+                });
+                
+                appData.totalStudyMinutes += elapsed;
+                studySession.isRunning = false;
+                document.getElementById('study-start-btn').textContent = 'START SESSION';
+                document.getElementById('live-study-time').classList.add('hidden');
+                saveData();
+                showToast(`Session saved — ${elapsed} minutes 📚`);
+            } else {
+                // Start
+                studySession.startTime = Date.now();
+                studySession.isRunning = true;
+                document.getElementById('study-start-btn').textContent = 'STOP SESSION';
+                document.getElementById('live-study-time').classList.remove('hidden');
+                
+                studySession.interval = setInterval(() => {
+                    const elapsed = Math.floor((Date.now() - studySession.startTime) / 1000);
+                    const min = Math.floor(elapsed / 60);
+                    const sec = elapsed % 60;
+                    document.getElementById('live-study-time').textContent = 
+                        `${min}:${sec < 10 ? '0' : ''}${sec}`;
+                }, 1000);
+            }
+        }
+
+        function renderStudyHistory() {
+            const container = document.getElementById('study-history');
+            container.innerHTML = '';
+            
+            const today = new Date().toISOString().split('T')[0];
+            let todayMin = 0;
+            
+            appData.studySessions.slice(-5).reverse().forEach(session => {
+                const div = document.createElement('div');
+                div.className = 'flex justify-between bg-zinc-900 rounded-2xl px-6 py-4 text-sm';
+                div.innerHTML = `
+                    <span>${session.subject} — ${session.date}</span>
+                    <span class="font-medium">${session.minutes} min</span>
+                `;
+                container.appendChild(div);
+                
+                if (session.date === today) todayMin += session.minutes;
+            });
+            
+            document.getElementById('study-today').textContent = 
+                `${Math.floor(todayMin/60)}h ${todayMin % 60}m`;
+        }
+
+        // ==================== HEALTH ====================
+        function addWater(change) {
+            appData.water = Math.max(0, Math.min(12, appData.water + change));
+            saveData();
+        }
+
+        function logSleep() {
+            const bed = document.getElementById('sleep-bed').value;
+            const wake = document.getElementById('sleep-wake').value;
+            
+            const bedTime = new Date(`2025-01-01 ${bed}`);
+            const wakeTime = new Date(`2025-01-01 ${wake}`);
+            
+            let hours = (wakeTime - bedTime) / (1000 * 60 * 60);
+            if (hours < 0) hours += 24;
+            
+            appData.sleepHours = parseFloat(hours.toFixed(1));
+            saveData();
+            
+            document.getElementById('sleep-result').innerHTML = 
+                `${appData.sleepHours} hrs <span class="text-xs text-zinc-400">great job</span>`;
+            showToast('Sleep logged 🌙');
+        }
+
+        function addCalorie() {
+            const food = document.getElementById('cal-food').value || "Custom";
+            const qty = parseInt(document.getElementById('cal-amount').value) || 1;
+            const calPer = foodDB[food] || 120;
+            
+            appData.calories = Math.min(3500, appData.calories + (calPer * qty));
+            saveData();
+            showToast(`+${calPer * qty} kcal logged`);
+        }
+
+        // ==================== HABITS ====================
+        function renderHabits() {
+            const container = document.getElementById('habit-list');
+            container.innerHTML = '';
+            
+            appData.habits.forEach((habit, i) => {
+                const div = document.createElement('div');
+                div.className = `flex items-center justify-between bg-zinc-900 rounded-3xl px-8 py-6 card`;
+                div.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <input type="checkbox" ${habit.doneToday ? 'checked' : ''} 
+                               onclick="toggleHabit(${i})" class="accent-yellow-400">
+                        <span class="font-medium">${habit.name}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-yellow-400">
+                        <span class="text-2xl">🔥</span>
+                        <span class="font-mono">${habit.streak}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addHabit() {
+            const name = document.getElementById('habit-input').value.trim();
+            if (!name) return;
+            
+            appData.habits.push({
+                name: name,
+                streak: 0,
+                doneToday: false
+            });
+            document.getElementById('habit-input').value = '';
+            saveData();
+        }
+
+        function toggleHabit(index) {
+            const habit = appData.habits[index];
+            habit.doneToday = !habit.doneToday;
+            if (habit.doneToday) habit.streak++;
+            saveData();
+        }
+
+        // ==================== MOOD ====================
+        function setMood(emoji) {
+            const today = new Date().toISOString().split('T')[0];
+            appData.moods[today] = emoji;
+            saveData();
+            renderMoodHistory();
+            showToast(`Mood saved ${emoji}`);
+        }
+
+        function quickSetMood(emoji) {
+            setMood(emoji);
+        }
+
+        function renderMoodHistory() {
+            const container = document.getElementById('mood-history');
+            container.innerHTML = '';
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const key = date.toISOString().split('T')[0];
+                const emoji = appData.moods[key] || '😐';
+                
+                const div = document.createElement('div');
+                div.className = 'flex flex-col items-center';
+                div.innerHTML = `
+                    <div class="text-4xl mb-1">${emoji}</div>
+                    <div class="text-[10px] text-zinc-500">${date.getDate()}</div>
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        // ==================== NOTES ====================
+        function renderNotes() {
+            const container = document.getElementById('notes-list');
+            container.innerHTML = '';
+            
+            appData.notes.forEach((note, i) => {
+                const div = document.createElement('div');
+                div.className = 'glass rounded-3xl p-7';
+                div.innerHTML = `
+                    <div class="flex justify-between">
+                        <div class="font-semibold">${note.title}</div>
+                        <button onclick="deleteNote(${i})" class="text-red-400">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                    <p class="text-zinc-300 mt-3 text-sm leading-relaxed">${note.content}</p>
+                    <div class="text-xs text-zinc-500 mt-6">${note.date}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addNote() {
+            const title = document.getElementById('note-title').value.trim();
+            const content = document.getElementById('note-content').value.trim();
+            
+            if (!title || !content) return;
+            
+            appData.notes.unshift({
+                title: title,
+                content: content,
+                date: new Date().toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'})
+            });
+            
+            document.getElementById('note-title').value = '';
+            document.getElementById('note-content').value = '';
+            saveData();
+            showToast('Note saved 📝');
+        }
+
+        function deleteNote(index) {
+            appData.notes.splice(index, 1);
+            saveData();
+        }
+
+        // ==================== MUSIC PLAYER ====================
+        function renderMusic() {
+            const container = document.getElementById('music-list');
+            container.innerHTML = '';
+            
+            const filtered = currentFilter === 'all' ? tracks : tracks.filter(t => t.category === currentFilter);
+            
+            filtered.forEach((track, idx) => {
+                const div = document.createElement('div');
+                div.className = `flex items-center gap-5 px-6 py-5 rounded-2xl cursor-pointer hover:bg-white/5 ${idx === currentTrackIndex ? 'bg-yellow-400/10' : ''}`;
+                div.innerHTML = `
+                    <div class="w-10 h-10 bg-zinc-800 rounded-2xl flex items-center justify-center text-xl">♪</div>
+                    <div class="flex-1">
+                        <div class="font-medium">${track.name}</div>
+                        <div class="text-xs text-zinc-400">${track.category}</div>
+                    </div>
+                `;
+                div.onclick = () => playTrack(idx, filtered);
+                container.appendChild(div);
+            });
+        }
+
+        function filterMusic(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.music-tab').forEach(tab => {
+                tab.classList.toggle('active', (cat === 'all' && tab.textContent === 'All') || tab.textContent.toLowerCase() === cat);
+            });
+            renderMusic();
+        }
+
+        function playTrack(idx, list) {
+            currentTrackIndex = idx;
+            if (audioPlayer) audioPlayer.pause();
+            
+            const track = list[idx];
+            audioPlayer = new Audio(track.url);
+            audioPlayer.volume = 0.7;
+            document.getElementById('volume-slider').value = 0.7;
+            
+            audioPlayer.play();
+            document.getElementById('now-playing').textContent = track.name;
+            document.getElementById('music-play-btn').innerHTML = '❚❚';
+            
+            renderMusic();
+        }
+
+        function toggleMusicPlay() {
+            if (!audioPlayer) {
+                playTrack(0, tracks);
+                return;
+            }
+            
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                document.getElementById('music-play-btn').innerHTML = '❚❚';
+            } else {
+                audioPlayer.pause();
+                document.getElementById('music-play-btn').innerHTML = '▶';
+            }
+        }
+
+        // Volume
+        document.addEventListener('DOMContentLoaded', () => {
+            const volSlider = document.getElementById('volume-slider');
+            volSlider.addEventListener('input', () => {
+                if (audioPlayer) audioPlayer.volume = parseFloat(volSlider.value);
+            });
+        });
+
+        // ==================== SMART SUGGESTIONS ====================
+        function getSuggestions() {
+            let suggestions = [];
+            
+            if (appData.tasks.length > 5 && appData.tasks.filter(t => !t.done).length > 3) {
+                suggestions.push("You have many open tasks — prioritize the top 3 🔥");
+            }
+            if (appData.sleepHours < 6.5) {
+                suggestions.push("Sleep under 6.5 hrs — consider an early night tonight");
+            }
+            if (appData.water < 5) {
+                suggestions.push("Water intake low — drink a glass right now 💧");
+            }
+            if (appData.calories > 2100) {
+                suggestions.push("Calorie intake high today — light dinner suggested");
+            }
+            if (appData.habits.length > 0 && appData.habits.every(h => !h.doneToday)) {
+                suggestions.push("No habits checked yet — start with one to keep your streak");
+            }
+            
+            if (suggestions.length === 0) {
+                suggestions.push("You're doing amazing! Keep the momentum 🌟");
+            }
+            
+            return suggestions;
+        }
+
+        function renderSuggestions() {
+            const container = document.getElementById('dash-suggestions');
+            const suggestions = getSuggestions();
+            
+            container.innerHTML = suggestions.map(s => `
+                <div class="flex items-start gap-3">
+                    <span class="text-yellow-400 mt-1">→</span>
+                    <span>${s}</span>
+                </div>
+            `).join('');
+        }
+
+        function showSuggestions() {
+            const suggestions = getSuggestions();
+            let message = "Today's insights:\n\n";
+            suggestions.forEach(s => message += `• ${s}\n`);
+            
+            showToast(message);
+        }
+
+        // ==================== UTILITIES ====================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerHTML = message.replace(/\n/g, '<br>');
+            toast.classList.remove('hidden');
+            toast.style.display = 'flex';
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    toast.style.opacity = '1';
+                    toast.classList.add('hidden');
+                }, 400);
+            }, 3500);
+        }
+
+        function toggleTheme() {
+            // Simple dark/light toggle (demo)
+            if (document.documentElement.classList.contains('light')) {
+                document.documentElement.classList.remove('light');
+                document.getElementById('theme-icon').classList.remove('fa-sun');
+                document.getElementById('theme-icon').classList.add('fa-moon');
+            } else {
+                document.documentElement.classList.add('light');
+                document.getElementById('theme-icon').classList.remove('fa-moon');
+                document.getElementById('theme-icon').classList.add('fa-sun');
+                showToast('Light mode coming in v2 ✨');
+            }
+        }
+
+        function renderAll() {
+            renderTasks();
+            renderDashboard();
+            renderStudyHistory();
+            renderHabits();
+            renderMoodHistory();
+            renderNotes();
+            renderMusic();
+        }
+
+        // ==================== INIT ====================
+        function initializeApp() {
+            // Tailwind ready
+            initTailwind();
+            
+            // Load data
+            loadData();
+            
+            // Default timer display
+            updateTimerDisplay();
+            
+            // Show dashboard first
+            showSection('dashboard');
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+                    e.preventDefault();
+                    document.getElementById('task-input').focus();
+                }
+            });
+            
+            // Demo toast on load
+            setTimeout(() => {
+                showToast('Welcome back, Laksh 👋<br>Ready to crush today?');
+            }, 800);
+            
+            console.log('%c✅ PeakFlow loaded successfully. All features saved to localStorage.', 'color:#facc15; font-family:monospace');
+        }
+
+        // Start the app
+        window.onload = initializeApp;
+    </script>
+</body>
+</html>

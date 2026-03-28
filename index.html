@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeakFlow - Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-mountain"></i>
+                <span>PeakFlow</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tasks</span>
+                </a>
+                <a href="#" class="nav-item" data-page="focus-timer">
+                    <i class="fas fa-clock"></i>
+                    <span>Focus Timer</span>
+                </a>
+                <a href="#" class="nav-item" data-page="study-tracker">
+                    <i class="fas fa-book"></i>
+                    <span>Study Tracker</span>
+                </a>
+                <a href="#" class="nav-item" data-page="health">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Health</span>
+                </a>
+                <a href="#" class="nav-item" data-page="habits">
+                    <i class="fas fa-fire"></i>
+                    <span>Habits</span>
+                </a>
+                <a href="#" class="nav-item" data-page="mood">
+                    <i class="fas fa-smile"></i>
+                    <span>Mood</span>
+                </a>
+                <a href="#" class="nav-item" data-page="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Notes</span>
+                </a>
+                <a href="#" class="nav-item" data-page="music">
+                    <i class="fas fa-music"></i>
+                    <span>Music</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page active">
+                <header class="page-header">
+                    <h1>Dashboard</h1>
+                    <p>Your productivity overview</p>
+                </header>
+                
+                <div class="dashboard-grid">
+                    <!-- Quick Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="tasks-completed">0</h3>
+                                <p>Tasks Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="focus-time">0h 0m</h3>
+                                <p>Focus Time</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="study-time">0h 0m</h3>
+                                <p>Study Time</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="habit-streak">0</h3>
+                                <p>Habit Streak</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Overview -->
+                    <div class="health-overview">
+                        <h2>Health Overview</h2>
+                        <div class="health-cards">
+                            <div class="health-card">
+                                <i class="fas fa-bed"></i>
+                                <div class="health-info">
+                                    <span id="sleep-hours">0h</span>
+                                    <p>Sleep</p>
+                                </div>
+                            </div>
+                            <div class="health-card">
+                                <i class="fas fa-tint"></i>
+                                <div class="health-info">
+                                    <span id="water-intake">0/8</span>
+                                    <p>Water (glasses)</p>
+                                </div>
+                            </div>
+                            <div class="health-card">
+                                <i class="fas fa-utensils"></i>
+                                <div class="health-info">
+                                    <span id="calorie-intake">0</span>
+                                    <p>Calories</p>
+                                </div>
+                            </div>
+                            <div class="health-card">
+                                <i class="fas fa-smile"></i>
+                                <div class="health-info">
+                                    <span id="current-mood">😊</span>
+                                    <p>Mood</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Suggestions -->
+                    <div class="suggestions-card">
+                        <h2><i class="fas fa-lightbulb"></i> Smart Suggestions</h2>
+                        <div id="suggestions-list" class="suggestions-list">
+                            <!-- Suggestions will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Page -->
+            <section id="tasks" class="page">
+                <header class="page-header">
+                    <h1>Tasks</h1>
+                    <p>Manage your daily tasks</p>
+                </header>
+                
+                <div class="tasks-container">
+                    <div class="task-input-card">
+                        <div class="input-group">
+                            <input type="text" id="task-input" placeholder="Add a new task...">
+                            <select id="task-priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                            <input type="date" id="task-deadline">
+                            <button id="add-task-btn" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="tasks-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                    
+                    <div id="tasks-list" class="tasks-list">
+                        <!-- Tasks will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Focus Timer Page -->
+            <section id="focus-timer" class="page">
+                <header class="page-header">
+                    <h1>Focus Timer</h1>
+                    <p>Pomodoro technique for better focus</p>
+                </header>
+                
+                <div class="timer-container">
+                    <div class="timer-display">
+                        <div class="timer-circle">
+                            <span id="timer-time">25:00</span>
+                        </div>
+                        <div class="timer-info">
+                            <p id="timer-status">Ready to focus</p>
+                            <p id="session-count">Session: 0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timer-controls">
+                        <button id="timer-start" class="btn-primary">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button id="timer-pause" class="btn-secondary">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button id="timer-reset" class="btn-danger">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                    
+                    <div class="timer-settings">
+                        <div class="setting-group">
+                            <label>Focus Duration:</label>
+                            <input type="number" id="focus-duration" value="25" min="1" max="60">
+                            <span>minutes</span>
+                        </div>
+                        <div class="setting-group">
+                            <label>Break Duration:</label>
+                            <input type="number" id="break-duration" value="5" min="1" max="30">
+                            <span>minutes</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Study Tracker Page -->
+            <section id="study-tracker" class="page">
+                <header class="page-header">
+                    <h1>Study Tracker</h1>
+                    <p>Track your study and productivity time</p>
+                </header>
+                
+                <div class="study-container">
+                    <div class="study-controls">
+                        <div class="subject-selector">
+                            <label>Subject:</label>
+                            <select id="study-subject">
+                                <option value="general">General</option>
+                                <option value="math">Math</option>
+                                <option value="science">Science</option>
+                                <option value="coding">Coding</option>
+                                <option value="reading">Reading</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="study-timer-display">
+                            <h2 id="study-timer">00:00:00</h2>
+                            <p id="study-status">Not studying</p>
+                        </div>
+                        
+                        <div class="study-buttons">
+                            <button id="study-start" class="btn-primary">
+                                <i class="fas fa-play"></i> Start Session
+                            </button>
+                            <button id="study-stop" class="btn-danger">
+                                <i class="fas fa-stop"></i> Stop Session
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="study-stats">
+                        <div class="stat-row">
+                            <div class="stat-item">
+                                <h3 id="today-study">0h 0m</h3>
+                                <p>Today's Study Time</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 id="week-study">0h 0m</h3>
+                                <p>Weekly Total</p>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-progress">
+                            <h3>Daily Goal Progress</h3>
+                            <div class="progress-bar">
+                                <div id="study-progress" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <p id="goal-text">0h 0m / 4h 0m</p>
+                        </div>
+                    </div>
+                    
+                    <div class="study-history">
+                        <h3>Recent Sessions</h3>
+                        <div id="study-sessions" class="sessions-list">
+                            <!-- Sessions will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Page -->
+            <section id="health" class="page">
+                <header class="page-header">
+                    <h1>Health Tracking</h1>
+                    <p>Monitor your health metrics</p>
+                </header>
+                
+                <div class="health-grid">
+                    <!-- Sleep Tracker -->
+                    <div class="health-module">
+                        <h2><i class="fas fa-bed"></i> Sleep Tracker</h2>
+                        <div class="sleep-input">
+                            <div class="time-input">
+                                <label>Bedtime:</label>
+                                <input type="time" id="bedtime">
+                            </div>
+                            <div class="time-input">
+                                <label>Wake time:</label>
+                                <input type="time" id="wake-time">
+                            </div>
+                            <button id="log-sleep" class="btn-primary">Log Sleep</button>
+                        </div>
+                        <div class="sleep-display">
+                            <p id="sleep-duration">Sleep: 0h 0m</p>
+                            <p id="sleep-status">Status: Not logged</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Water Tracker -->
+                    <div class="health-module">
+                        <h2><i class="fas fa-tint"></i> Water Tracker</h2>
+                        <div class="water-input">
+                            <button id="add-water" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Glass
+                            </button>
+                            <button id="remove-water" class="btn-secondary">
+                                <i class="fas fa-minus"></i> Remove
+                            </button>
+                        </div>
+                        <div class="water-display">
+                            <div class="progress-bar">
+                                <div id="water-progress" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <p id="water-count">0 / 8 glasses</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Calorie Tracker -->
+                    <div class="health-module">
+                        <h2><i class="fas fa-utensils"></i> Calorie Tracker</h2>
+                        <div class="calorie-input">
+                            <div class="food-input-group">
+                                <input type="text" id="food-name" placeholder="Enter food name...">
+                                <input type="number" id="food-calories" placeholder="Calories" min="0">
+                                <input type="number" id="food-quantity" placeholder="Quantity" min="1" value="1">
+                                <button id="add-custom-food" class="btn-primary">Add Food</button>
+                            </div>
+                            <div class="quick-add-section">
+                                <label>Quick Add:</label>
+                                <select id="food-item">
+                                    <option value="">Select food...</option>
+                                    <option value="apple" data-calories="95">Apple</option>
+                                    <option value="banana" data-calories="105">Banana</option>
+                                    <option value="rice" data-calories="206">Rice (1 cup)</option>
+                                    <option value="chicken" data-calories="165">Chicken (100g)</option>
+                                    <option value="bread" data-calories="79">Bread (1 slice)</option>
+                                    <option value="egg" data-calories="78">Egg</option>
+                                    <option value="milk" data-calories="150">Milk (1 cup)</option>
+                                    <option value="pasta" data-calories="220">Pasta (1 cup)</option>
+                                </select>
+                                <button id="add-quick-food" class="btn-secondary">Add</button>
+                            </div>
+                        </div>
+                        <div class="calorie-display">
+                            <p id="total-calories">Total: 0 calories</p>
+                            <p id="calorie-status">Daily goal: 2000 calories</p>
+                            <div class="calorie-progress">
+                                <div class="progress-bar">
+                                    <div id="calorie-progress" class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habits Page -->
+            <section id="habits" class="page">
+                <header class="page-header">
+                    <h1>Habit Tracker</h1>
+                    <p>Build consistent habits</p>
+                </header>
+                
+                <div class="habits-container">
+                    <div class="habit-input">
+                        <input type="text" id="habit-input" placeholder="Add a new habit...">
+                        <button id="add-habit" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Habit
+                        </button>
+                    </div>
+                    
+                    <div id="habits-list" class="habits-list">
+                        <!-- Habits will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mood Page -->
+            <section id="mood" class="page">
+                <header class="page-header">
+                    <h1>Mood Tracker</h1>
+                    <p>Track your daily mood</p>
+                </header>
+                
+                <div class="mood-container">
+                    <div class="mood-selector">
+                        <h2>How are you feeling today?</h2>
+                        <div class="mood-emojis">
+                            <button class="mood-btn" data-mood="very-happy">😄</button>
+                            <button class="mood-btn" data-mood="happy">😊</button>
+                            <button class="mood-btn" data-mood="neutral">😐</button>
+                            <button class="mood-btn" data-mood="sad">😢</button>
+                            <button class="mood-btn" data-mood="very-sad">😭</button>
+                        </div>
+                        <button id="save-mood" class="btn-primary">Save Mood</button>
+                    </div>
+                    
+                    <div class="mood-history">
+                        <h3>Mood History</h3>
+                        <div id="mood-list" class="mood-list">
+                            <!-- Mood history will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Page -->
+            <section id="notes" class="page">
+                <header class="page-header">
+                    <h1>Notes</h1>
+                    <p>Quick notes and thoughts</p>
+                </header>
+                
+                <div class="notes-container">
+                    <div class="note-input">
+                        <input type="text" id="note-title" placeholder="Note title...">
+                        <textarea id="note-content" placeholder="Write your note here..."></textarea>
+                        <button id="save-note" class="btn-primary">
+                            <i class="fas fa-save"></i> Save Note
+                        </button>
+                    </div>
+                    
+                    <div id="notes-list" class="notes-list">
+                        <!-- Notes will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Music Page -->
+            <section id="music" class="page">
+                <header class="page-header">
+                    <h1>Focus Music</h1>
+                    <p>Ambient sounds for productivity</p>
+                </header>
+                
+                <div class="music-container">
+                    <div class="music-categories">
+                        <button class="category-btn active" data-category="lofi">Lo-fi</button>
+                        <button class="category-btn" data-category="rain">Rain</button>
+                        <button class="category-btn" data-category="nature">Nature</button>
+                        <button class="category-btn" data-category="focus">Focus</button>
+                    </div>
+                    
+                    <div class="music-player">
+                        <audio id="audio-player"></audio>
+                        
+                        <div class="now-playing">
+                            <h3 id="track-title">Select a track</h3>
+                            <p id="track-artist">Choose from categories above</p>
+                        </div>
+                        
+                        <div class="player-controls">
+                            <button id="prev-track" class="control-btn">
+                                <i class="fas fa-step-backward"></i>
+                            </button>
+                            <button id="play-pause" class="control-btn play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button id="next-track" class="control-btn">
+                                <i class="fas fa-step-forward"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <span id="current-time">0:00</span>
+                            <div class="progress-bar">
+                                <div id="audio-progress" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="total-time">0:00</span>
+                        </div>
+                        
+                        <div class="volume-control">
+                            <i class="fas fa-volume-up"></i>
+                            <input type="range" id="volume-slider" min="0" max="100" value="50">
+                            <span id="volume-value">50%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="playlist">
+                        <h3>Playlist</h3>
+                        <div id="tracks-list" class="tracks-list">
+                            <!-- Tracks will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings" class="page">
+                <header class="page-header">
+                    <h1>Settings</h1>
+                    <p>Customize your experience</p>
+                </header>
+                
+                <div class="settings-container">
+                    <div class="setting-group">
+                        <h2>Appearance</h2>
+                        <div class="setting-item">
+                            <label>Theme:</label>
+                            <div class="theme-toggle">
+                                <button id="dark-mode" class="theme-btn active">
+                                    <i class="fas fa-moon"></i> Dark
+                                </button>
+                                <button id="light-mode" class="theme-btn">
+                                    <i class="fas fa-sun"></i> Light
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h2>Goals</h2>
+                        <div class="setting-item">
+                            <label>Daily Study Goal:</label>
+                            <input type="number" id="study-goal" value="4" min="1" max="12">
+                            <span>hours</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Daily Water Goal:</label>
+                            <input type="number" id="water-goal" value="8" min="1" max="20">
+                            <span>glasses</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Daily Calorie Goal:</label>
+                            <input type="number" id="calorie-goal" value="2000" min="1000" max="5000" step="100">
+                            <span>calories</span>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h2>Data Management</h2>
+                        <div class="setting-item">
+                            <button id="export-data" class="btn-secondary">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                            <button id="reset-data" class="btn-danger">
+                                <i class="fas fa-trash"></i> Reset All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Chatbot Button -->
+        <button id="chatbot-toggle" class="chatbot-toggle">
+            <i class="fas fa-robot"></i>
+        </button>
+        
+        <!-- Chatbot Window -->
+        <div id="chatbot" class="chatbot-window">
+            <div class="chatbot-header">
+                <div class="chatbot-info">
+                    <i class="fas fa-robot"></i>
+                    <span>PeakFlow Assistant</span>
+                </div>
+                <button id="chatbot-close" class="chatbot-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hi! I'm your PeakFlow Assistant! 🎯</p>
+                        <p>I can help you with:</p>
+                        <ul>
+                            <li>Productivity tips and advice</li>
+                            <li>Study strategies</li>
+                            <li>Health and wellness guidance</li>
+                            <li>Habit formation tips</li>
+                            <li>General motivation and support</li>
+                        </ul>
+                        <p>How can I assist you today?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <input type="text" id="chatbot-input" placeholder="Type your message..." maxlength="200">
+                <button id="chatbot-send" class="chatbot-send">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="chatbot-suggestions">
+                <button class="suggestion-chip" data-message="Give me productivity tips">💡 Productivity Tips</button>
+                <button class="suggestion-chip" data-message="How can I study better?">📚 Study Better</button>
+                <button class="suggestion-chip" data-message="I need motivation">🔥 Motivation</button>
+                <button class="suggestion-chip" data-message="Help me build habits">✨ Build Habits</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
